@@ -1,0 +1,171 @@
+/* ============================================
+   Plum Growth — Design Tokens
+   v1.0 / May 2026
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---- Color ---- */
+  --ink: #0a0a0a;
+  --paper: #fbfaf6;
+  --mute: #6a6660;
+  --plum: #6b2655;
+  --rule: rgba(10, 10, 10, 0.10);
+
+  /* ---- Layout ---- */
+  --spine-x: clamp(96px, 16vw, 220px);
+  --content-x: calc(var(--spine-x) + 64px);
+  --right-pad: clamp(24px, 6vw, 96px);
+  --gutter: clamp(24px, 5vw, 72px);
+
+  /* ---- Type scale ---- */
+  --type-display: clamp(56px, 10vw, 144px);
+  --type-h2: clamp(40px, 6vw, 80px);
+  --type-h3: 24px;
+  --type-body: 19px;
+  --type-small: 15px;
+  --type-label: 11px;
+  --type-mono: 13px;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Headlines ---- */
+h1 {
+  font-size: var(--type-display);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  max-width: 14ch;
+}
+
+h2 {
+  font-size: var(--type-h2);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 18ch;
+}
+
+h3 {
+  font-size: var(--type-h3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+/* ---- Body ---- */
+p {
+  font-size: var(--type-body);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+
+/* ---- Label ---- */
+.label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ---- Mono ---- */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--type-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ---- Text highlight ---- */
+.hl {
+  background-image: linear-gradient(var(--plum), var(--plum));
+  background-size: 100% 0.95em;
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  color: var(--paper);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: var(--plum);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-plum {
+  background: var(--plum);
+  color: var(--paper);
+}
+.btn-plum:hover {
+  background: #4a1a3b;
+}
+
+/* ---- Plumb line motif ---- */
+.spine {
+  position: absolute;
+  left: var(--spine-x);
+  top: 0;
+  bottom: 96px;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.45;
+  z-index: 1;
+}
+
+.spine::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.bob {
+  position: absolute;
+  left: var(--spine-x);
+  bottom: 56px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 32px;
+  height: 32px;
+  background: var(--plum);
+  z-index: 2;
+}

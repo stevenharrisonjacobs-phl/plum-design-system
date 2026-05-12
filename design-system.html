@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Plum Growth — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #0a0a0a;
+    --mute: #6a6660;
+    --rule: rgba(10,10,10,0.10);
+    --plum: #6b2655;
+    --gutter: clamp(24px, 5vw, 72px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+
+  /* ---- doc layout ---- */
+  .doc-header { padding: 48px var(--gutter) 32px; border-bottom: 2px solid var(--ink); }
+  .doc-header h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .doc-header p { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); margin: 8px 0 0; }
+  .toc { padding: 32px var(--gutter); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 24px; }
+  .toc a { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mute); text-decoration: none; letter-spacing: 0.06em; }
+  .toc a:hover { color: var(--plum); }
+
+  .section { padding: 64px var(--gutter); border-bottom: 1px solid var(--rule); }
+  .section-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); margin: 0 0 32px; }
+  .section h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 16px; }
+  .section p { font-size: 15px; line-height: 1.55; color: var(--ink); margin: 0 0 16px; max-width: 64ch; }
+  .section p.note { color: var(--mute); font-size: 13px; }
+
+  /* ---- color swatches ---- */
+  .colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+  .color-card { border: 1px solid var(--rule); }
+  .color-swatch { height: 120px; }
+  .color-info { padding: 14px; }
+  .color-info .name { font-weight: 600; font-size: 15px; }
+  .color-info .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mute); margin-top: 4px; letter-spacing: 0.04em; }
+  .color-info .use { font-size: 13px; color: var(--mute); margin-top: 8px; line-height: 1.4; }
+
+  /* ---- type specimens ---- */
+  .specimen { margin: 32px 0; padding: 32px; border: 1px solid var(--rule); background: var(--paper); }
+  .specimen-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+  .specimen-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mute); margin-top: 12px; letter-spacing: 0.04em; }
+
+  .type-display { font-size: clamp(48px, 8vw, 96px); line-height: 1; letter-spacing: -0.035em; font-weight: 600; }
+  .type-h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
+  .type-h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; }
+  .type-body { font-size: 19px; line-height: 1.55; max-width: 56ch; }
+  .type-body strong { font-weight: 600; }
+  .type-small { font-size: 15px; line-height: 1.5; color: var(--mute); max-width: 56ch; }
+  .type-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+  .type-mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.04em; }
+
+  /* ---- highlight ---- */
+  .hl {
+    background-image: linear-gradient(var(--plum), var(--plum));
+    background-size: 100% 0.95em;
+    background-position: 0 50%;
+    background-repeat: no-repeat;
+    color: var(--paper);
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hl-demo { padding: 48px 32px; border: 1px solid var(--rule); background: var(--paper); margin: 24px 0; }
+
+  /* ---- code blocks ---- */
+  .code { background: var(--ink); color: var(--paper); padding: 20px 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; margin: 16px 0; white-space: pre; }
+  .code .comment { color: #6a6660; }
+  .code .prop { color: #c89ab2; }
+  .code .val { color: #e8b96a; }
+
+  /* ---- buttons ---- */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; font-size: 14px; font-weight: 500; text-decoration: none; font-family: 'Geist', sans-serif; border: none; cursor: pointer; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--plum); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-plum { background: var(--plum); color: var(--paper); }
+  .btn-plum:hover { background: #4a1a3b; }
+
+  /* ---- do / don't ---- */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  @media (max-width: 700px) { .rules { grid-template-columns: 1fr; } }
+  .rule-card { padding: 24px; border: 1px solid var(--rule); }
+  .rule-card.do { border-top: 3px solid var(--ink); }
+  .rule-card.dont { border-top: 3px solid #c44; }
+  .rule-card h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 12px; }
+  .rule-card.do h4 { color: var(--ink); }
+  .rule-card.dont h4 { color: #c44; }
+  .rule-card ul { padding-left: 18px; margin: 0; font-size: 14px; line-height: 1.6; }
+
+  /* ---- motif ---- */
+  .motif-demo { display: flex; gap: 48px; align-items: flex-start; margin: 24px 0; flex-wrap: wrap; }
+  .plumb-demo { position: relative; width: 60px; height: 300px; }
+  .plumb-demo .line { position: absolute; left: 29px; top: 0; bottom: 40px; width: 1px; background: var(--ink); opacity: 0.45; }
+  .plumb-demo .fix { position: absolute; left: 26px; top: 0; width: 7px; height: 7px; background: var(--ink); border-radius: 50%; }
+  .plumb-demo .bob { position: absolute; left: 14px; bottom: 0; width: 32px; height: 32px; background: var(--plum); transform: rotate(45deg); }
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div class="doc-header">
+  <h1>Plum Growth Design System</h1>
+  <p>v1.0 / May 2026 / Brand tokens, type, components, voice</p>
+</div>
+
+<div class="toc">
+  <a href="#principles">01 Principles</a>
+  <a href="#color">02 Color</a>
+  <a href="#typography">03 Typography</a>
+  <a href="#highlight">04 Text highlight</a>
+  <a href="#buttons">05 Buttons</a>
+  <a href="#motif">06 Plumb line motif</a>
+  <a href="#layout">07 Layout</a>
+  <a href="#voice">08 Voice</a>
+  <a href="#tokens">09 CSS tokens</a>
+</div>
+
+<!-- ====== 01 PRINCIPLES ====== -->
+<div class="section" id="principles">
+  <div class="section-title">01 — Principles</div>
+  <h3>The brand is the argument, not the decoration.</h3>
+  <p>Plum Growth's visual identity draws from Palantir's restraint: sparse, declarative, argument-forward. Color is used surgically, not decoratively. The plumb line (straightest path, can't lie, finds true vertical) is both the conceptual root and the primary visual motif.</p>
+  <p><strong>Three rules:</strong></p>
+  <p>1. <strong>Color is data, not decoration.</strong> Plum appears as a text highlight to mark the word that carries the argument. It doesn't ornament.</p>
+  <p>2. <strong>Typography does the work.</strong> Big, tight, weighted headlines. The type IS the design. No illustrations, no icons, no gradients.</p>
+  <p>3. <strong>The plumb line is the only motif.</strong> A thin vertical rule with a weighted plum diamond at bottom. It appears once per page (or not at all). Never repeated, never decorated.</p>
+</div>
+
+<!-- ====== 02 COLOR ====== -->
+<div class="section" id="color">
+  <div class="section-title">02 — Color</div>
+  <h3>Four colors. One accent.</h3>
+  <p>The palette is near-monochrome with a single plum accent. Plum is used only for text highlights and the bob motif. Everything else is ink, paper, or mute.</p>
+
+  <div class="colors">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#0a0a0a"></div>
+      <div class="color-info">
+        <div class="name">Ink</div>
+        <div class="meta">#0A0A0A / rgb(10,10,10)</div>
+        <div class="use">Headlines, body text, buttons, rules, nav</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#fbfaf6"></div>
+      <div class="color-info">
+        <div class="name">Paper</div>
+        <div class="meta">#FBFAF6 / rgb(251,250,246)</div>
+        <div class="use">Page background, button text, highlight text</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#6a6660"></div>
+      <div class="color-info">
+        <div class="name">Mute</div>
+        <div class="meta">#6A6660 / rgb(106,102,96)</div>
+        <div class="use">Secondary text, labels, captions, nav links</div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#6b2655"></div>
+      <div class="color-info">
+        <div class="name">Plum</div>
+        <div class="meta">#6B2655 / rgb(107,38,85)</div>
+        <div class="use">Text highlight, plumb-line bob, button hover, CTA accent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules" style="margin-top: 32px;">
+    <div class="rule-card do">
+      <h4>Do</h4>
+      <ul>
+        <li>Use plum only for text highlights and the bob</li>
+        <li>Use ink for all primary text and UI</li>
+        <li>Use mute for secondary/supporting text</li>
+        <li>Use paper as the page ground</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <h4>Don't</h4>
+      <ul>
+        <li>Use plum as a background fill for sections</li>
+        <li>Add secondary accent colors</li>
+        <li>Use gradients or color transitions</li>
+        <li>Use pure white (#fff) as the background</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 03 TYPOGRAPHY ====== -->
+<div class="section" id="typography">
+  <div class="section-title">03 — Typography</div>
+  <h3>Two typefaces. Strict hierarchy.</h3>
+  <p><strong>Geist</strong> for all display and body text. <strong>JetBrains Mono</strong> for labels, metadata, section marks, and code. No other typefaces.</p>
+
+  <div class="specimen">
+    <div class="specimen-label">Display / H1</div>
+    <div class="type-display">Cut the line. Ship plumb-true.</div>
+    <div class="specimen-meta">Geist 600 / clamp(56px, 10vw, 144px) / line-height: 1 / letter-spacing: -0.035em</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Heading / H2</div>
+    <div class="type-h2">Most growth advice hedges. A plumb line doesn't.</div>
+    <div class="specimen-meta">Geist 600 / clamp(40px, 6vw, 80px) / line-height: 1 / letter-spacing: -0.03em</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Heading / H3</div>
+    <div class="type-h3">Six agents. One line. Running daily.</div>
+    <div class="specimen-meta">Geist 600 / 24px / line-height: 1.15 / letter-spacing: -0.015em</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Body</div>
+    <div class="type-body">The plumb line is the oldest measurement tool we have. A weight on a string. It cannot lie. It tells you, without opinion, where vertical is. <strong>From that single reading, you build the rest of the house.</strong></div>
+    <div class="specimen-meta">Geist 400 (bold: 600) / 19px / line-height: 1.55 / max-width: 56ch</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Small / supporting</div>
+    <div class="type-small">LinkedIn, blogs, HubSpot, job changes. Raw events into one bronze table.</div>
+    <div class="specimen-meta">Geist 400 / 15px / line-height: 1.5 / color: mute</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Label / section mark</div>
+    <div class="type-label">01 — Method</div>
+    <div class="specimen-meta">JetBrains Mono 400 / 11px / line-height: 1 / letter-spacing: 0.16em / uppercase / color: mute</div>
+  </div>
+
+  <div class="specimen">
+    <div class="specimen-label">Mono / metadata</div>
+    <div class="type-mono">/01 Signals &nbsp;&nbsp; /02 ICP Classifier &nbsp;&nbsp; /03 Dedup</div>
+    <div class="specimen-meta">JetBrains Mono 400 / 13px / letter-spacing: 0.04em / color: mute</div>
+  </div>
+</div>
+
+<!-- ====== 04 TEXT HIGHLIGHT ====== -->
+<div class="section" id="highlight">
+  <div class="section-title">04 — Text highlight</div>
+  <h3>The primary brand move.</h3>
+  <p>Plum is applied as a text highlight behind a key word or phrase. One per headline, maximum. The highlighted word is the one that carries the argument.</p>
+
+  <div class="hl-demo">
+    <div class="type-display">Most growth advice <span class="hl">hedges</span>.</div>
+  </div>
+
+  <div class="hl-demo">
+    <div class="type-h2">Six agents. <span class="hl">One line.</span> Daily.</div>
+  </div>
+
+  <h3 style="margin-top: 32px;">Implementation</h3>
+  <p>Uses a CSS gradient (not background-color) to control the band height independently of line-height. The band is 0.95em tall, vertically centered in the line-box. This prevents bleed into adjacent lines at tight line-heights.</p>
+
+  <div class="code"><span class="comment">/* Text highlight — use on inline &lt;span&gt; elements */</span>
+<span class="prop">.hl</span> {
+  <span class="prop">background-image</span>: <span class="val">linear-gradient(#6b2655, #6b2655)</span>;
+  <span class="prop">background-size</span>: <span class="val">100% 0.95em</span>;
+  <span class="prop">background-position</span>: <span class="val">0 50%</span>;
+  <span class="prop">background-repeat</span>: <span class="val">no-repeat</span>;
+  <span class="prop">color</span>: <span class="val">#fbfaf6</span>;
+  <span class="prop">padding</span>: <span class="val">0 0.12em</span>;
+  <span class="prop">box-decoration-break</span>: <span class="val">clone</span>;
+  <span class="prop">-webkit-box-decoration-break</span>: <span class="val">clone</span>;
+}</div>
+
+  <div class="rules">
+    <div class="rule-card do">
+      <h4>Do</h4>
+      <ul>
+        <li>Highlight the word that carries the argument</li>
+        <li>Use on H1 and H2 headlines</li>
+        <li>Maximum one highlight per headline</li>
+        <li>Wrap in <code>&lt;span class="hl"&gt;</code></li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <h4>Don't</h4>
+      <ul>
+        <li>Highlight body text or paragraphs</li>
+        <li>Use more than one highlight per section</li>
+        <li>Highlight decorative words (use it on the verb or noun that matters)</li>
+        <li>Use background-color directly (it bleeds at tight line-heights)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 05 BUTTONS ====== -->
+<div class="section" id="buttons">
+  <div class="section-title">05 — Buttons</div>
+  <h3>Three variants. No border-radius.</h3>
+
+  <div class="btn-row">
+    <button class="btn btn-primary">Primary ↗</button>
+    <button class="btn btn-ghost">Ghost</button>
+    <button class="btn btn-plum">Plum</button>
+  </div>
+
+  <div class="code"><span class="comment">/* Primary — default CTA */</span>
+<span class="prop">.btn-primary</span> {
+  <span class="prop">background</span>: <span class="val">#0a0a0a</span>;
+  <span class="prop">color</span>: <span class="val">#fbfaf6</span>;
+  <span class="prop">padding</span>: <span class="val">16px 26px</span>;
+  <span class="prop">font-size</span>: <span class="val">14px</span>;
+  <span class="prop">font-weight</span>: <span class="val">500</span>;
+}
+<span class="prop">.btn-primary:hover</span> {
+  <span class="prop">background</span>: <span class="val">#6b2655</span>;
+}
+
+<span class="comment">/* Ghost — secondary action */</span>
+<span class="prop">.btn-ghost</span> {
+  <span class="prop">background</span>: <span class="val">transparent</span>;
+  <span class="prop">color</span>: <span class="val">#0a0a0a</span>;
+  <span class="prop">border</span>: <span class="val">1px solid #0a0a0a</span>;
+}
+
+<span class="comment">/* Plum — use sparingly */</span>
+<span class="prop">.btn-plum</span> {
+  <span class="prop">background</span>: <span class="val">#6b2655</span>;
+  <span class="prop">color</span>: <span class="val">#fbfaf6</span>;
+}</div>
+
+  <p class="note">All buttons: Geist 500, 14px, no border-radius, no text-transform. Arrow (↗) on primary CTAs only.</p>
+</div>
+
+<!-- ====== 06 MOTIF ====== -->
+<div class="section" id="motif">
+  <div class="section-title">06 — Plumb line motif</div>
+  <h3>The only graphic element.</h3>
+  <p>A thin vertical rule (1px, ink, 45% opacity) running the page height, anchored by a small fixing dot at top and a heavy plum diamond (the bob) at rest at the bottom. The line drives the eye down the page. The bob is the destination.</p>
+
+  <div class="motif-demo">
+    <div class="plumb-demo">
+      <div class="fix"></div>
+      <div class="line"></div>
+      <div class="bob"></div>
+    </div>
+    <div>
+      <div class="code" style="margin-top: 0;"><span class="comment">/* Spine — full page height */</span>
+<span class="prop">.spine</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">left</span>: <span class="val">clamp(96px, 16vw, 220px)</span>;
+  <span class="prop">top</span>: <span class="val">0</span>; <span class="prop">bottom</span>: <span class="val">96px</span>;
+  <span class="prop">width</span>: <span class="val">1px</span>;
+  <span class="prop">background</span>: <span class="val">#0a0a0a</span>;
+  <span class="prop">opacity</span>: <span class="val">0.45</span>;
+}
+
+<span class="comment">/* Fixing point */</span>
+<span class="prop">.spine::before</span> {
+  <span class="prop">width</span>: <span class="val">7px</span>; <span class="prop">height</span>: <span class="val">7px</span>;
+  <span class="prop">background</span>: <span class="val">#0a0a0a</span>;
+  <span class="prop">border-radius</span>: <span class="val">50%</span>;
+}
+
+<span class="comment">/* Bob — at rest at page bottom */</span>
+<span class="prop">.bob</span> {
+  <span class="prop">width</span>: <span class="val">32px</span>; <span class="prop">height</span>: <span class="val">32px</span>;
+  <span class="prop">background</span>: <span class="val">#6b2655</span>;
+  <span class="prop">transform</span>: <span class="val">rotate(45deg)</span>;
+}</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule-card do">
+      <h4>Do</h4>
+      <ul>
+        <li>Use once per page (or omit entirely)</li>
+        <li>Position left of content as a structural spine</li>
+        <li>Keep the line thin and faded (1px, 45% opacity)</li>
+        <li>Keep the bob heavy and plum</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <h4>Don't</h4>
+      <ul>
+        <li>Animate the bob (no scroll-tracking, no bouncing)</li>
+        <li>Add gauge marks, ticks, or numbers on the line</li>
+        <li>Use the line as a decorative border or divider</li>
+        <li>Repeat the motif multiple times on one page</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 07 LAYOUT ====== -->
+<div class="section" id="layout">
+  <div class="section-title">07 — Layout</div>
+  <h3>Spine-anchored. Content right.</h3>
+  <p>When the plumb line motif is present, all content aligns to a column 64px to the right of the spine. Generous vertical whitespace between sections (clamp 80px–200px). No section divider rules; whitespace does the separation.</p>
+
+  <div class="code"><span class="comment">/* Layout tokens */</span>
+<span class="prop">--spine-x</span>: <span class="val">clamp(96px, 16vw, 220px)</span>;     <span class="comment">/* line position */</span>
+<span class="prop">--content-x</span>: <span class="val">calc(var(--spine-x) + 64px)</span>; <span class="comment">/* content left edge */</span>
+<span class="prop">--right-pad</span>: <span class="val">clamp(24px, 6vw, 96px)</span>;     <span class="comment">/* right gutter */</span>
+
+<span class="comment">/* Section spacing */</span>
+<span class="prop">padding-top</span>: <span class="val">clamp(80px, 14vw, 200px)</span>;
+<span class="prop">padding-bottom</span>: <span class="val">clamp(80px, 14vw, 200px)</span>;
+
+<span class="comment">/* Body max-width */</span>
+<span class="prop">max-width</span>: <span class="val">56ch</span>; <span class="comment">/* body text */</span>
+<span class="prop">max-width</span>: <span class="val">14ch</span>; <span class="comment">/* H1 headlines */</span>
+<span class="prop">max-width</span>: <span class="val">18ch</span>; <span class="comment">/* H2 headlines */</span></div>
+
+  <p><strong>Without the plumb line:</strong> use standard gutters (clamp 24px–72px) on both sides. Content is left-aligned. The same type scale and spacing tokens apply.</p>
+
+  <p><strong>Section marks:</strong> each section opens with a label in JetBrains Mono: <code>00 — Plum Growth</code>, <code>01 — Method</code>, etc. Numbered sequentially. Placed in the content column, not on the spine.</p>
+
+  <p><strong>Module lists:</strong> horizontal grid of items separated by hairline rules (<code>rgba(10,10,10,0.10)</code>). Each item: number in mono (mute) + heading in Geist 600 + description in Geist 400 (mute).</p>
+</div>
+
+<!-- ====== 08 VOICE ====== -->
+<div class="section" id="voice">
+  <div class="section-title">08 — Voice</div>
+  <h3>Declarative. No hedging.</h3>
+  <p>The verbal style matches the visual style: sparse, confident, making an argument rather than explaining. Every sentence should be something someone could disagree with. If no one would disagree, it's not worth saying.</p>
+
+  <div class="rules">
+    <div class="rule-card do">
+      <h4>Do</h4>
+      <ul>
+        <li>Make assertions. "A plumb line doesn't hedge."</li>
+        <li>Use short, declarative sentences. Subject verb object.</li>
+        <li>Name things precisely. "Six agents. One line."</li>
+        <li>Use the second person. "You ship." "Your rubric."</li>
+        <li>End with the action. "The agent drafts. You ship."</li>
+        <li>Pair a problem with a position. "Most growth advice hedges. A plumb line doesn't."</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <h4>Don't</h4>
+      <ul>
+        <li>Hedge. No "we believe," "we think," "our approach tends to"</li>
+        <li>Use "it's not X, it's Y" constructions</li>
+        <li>Use emdashes</li>
+        <li>Use exclamation marks</li>
+        <li>Use jargon without earning it. If you say "plumb-true," the page already explained the plumb line</li>
+        <li>Write more than three sentences in a row without a bold or a break</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 32px;">Key phrases</h3>
+  <p><strong>plumb-true</strong> — the compound adjective. Means: aligned to the plumb line; no deviation; the straightest path. Used as a highlight word.</p>
+  <p><strong>Cut the line.</strong> — the imperative. Means: stop deliberating, drop the plumb line, commit to the reading.</p>
+  <p><strong>No hedging. No theater.</strong> — the positioning statement. Two three-word sentences. Period-separated, not comma-separated.</p>
+</div>
+
+<!-- ====== 09 CSS TOKENS ====== -->
+<div class="section" id="tokens">
+  <div class="section-title">09 — CSS tokens</div>
+  <h3>Copy-paste ready.</h3>
+
+  <div class="code"><span class="comment">/* ---- Plum Growth Design Tokens ---- */</span>
+
+:root {
+  <span class="comment">/* Color */</span>
+  <span class="prop">--ink</span>: <span class="val">#0a0a0a</span>;
+  <span class="prop">--paper</span>: <span class="val">#fbfaf6</span>;
+  <span class="prop">--mute</span>: <span class="val">#6a6660</span>;
+  <span class="prop">--plum</span>: <span class="val">#6b2655</span>;
+  <span class="prop">--rule</span>: <span class="val">rgba(10, 10, 10, 0.10)</span>;
+
+  <span class="comment">/* Layout */</span>
+  <span class="prop">--spine-x</span>: <span class="val">clamp(96px, 16vw, 220px)</span>;
+  <span class="prop">--content-x</span>: <span class="val">calc(var(--spine-x) + 64px)</span>;
+  <span class="prop">--right-pad</span>: <span class="val">clamp(24px, 6vw, 96px)</span>;
+  <span class="prop">--gutter</span>: <span class="val">clamp(24px, 5vw, 72px)</span>;
+
+  <span class="comment">/* Type scale */</span>
+  <span class="prop">--type-display</span>: <span class="val">clamp(56px, 10vw, 144px)</span>;
+  <span class="prop">--type-h2</span>: <span class="val">clamp(40px, 6vw, 80px)</span>;
+  <span class="prop">--type-h3</span>: <span class="val">24px</span>;
+  <span class="prop">--type-body</span>: <span class="val">19px</span>;
+  <span class="prop">--type-small</span>: <span class="val">15px</span>;
+  <span class="prop">--type-label</span>: <span class="val">11px</span>;
+  <span class="prop">--type-mono</span>: <span class="val">13px</span>;
+}
+
+<span class="comment">/* Fonts */</span>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+  <span class="prop">font-family</span>: <span class="val">'Geist', system-ui, sans-serif</span>;
+  <span class="prop">color</span>: <span class="val">var(--ink)</span>;
+  <span class="prop">background</span>: <span class="val">var(--paper)</span>;
+}</div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<div style="padding: 32px var(--gutter); border-top: 2px solid var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mute); letter-spacing: 0.06em; text-transform: uppercase; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+  <span>Plum Growth Design System v1.0</span>
+  <span>May 2026</span>
+  <span>steven@plumgrowth.co</span>
+</div>
+
+</body>
+</html>
